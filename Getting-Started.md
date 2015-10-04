@@ -8,7 +8,7 @@ StreamAID defines four main modules that make up a P2P live streaming protocol:
 
 This module handles all network related aspects and provides an easy to use interface for other modules to use. 
 Other modules such as Streaming and Overlay modules send and receive messages form other peers using the network module. Network Module implementation inherit from `NetworkModule`.
-Currently supported network modules: [Network Modules](network modules)
+Currently supported network modules: [Network Modules](Network-Modules)
 
 ##### Overlay Module
 
