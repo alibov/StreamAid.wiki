@@ -8,7 +8,7 @@ StreamAID defines four main modules that make up a P2P live streaming protocol:
 
 This module handles all network related aspects and provides an easy to use interface for other modules to use. 
 Other modules such as Streaming and Overlay modules send and receive messages form other peers using the network module. Network Module implementation inherit from `NetworkModule`.
-Currently supported network modules: [network modules]
+Currently supported network modules: [Network Modules](network modules)
 
 ##### Overlay Module
 
@@ -16,17 +16,17 @@ The Overlay module builds and maintains neighboring relationships between peers.
 
 More types of overlays are supported. For example, a tree overlay module should extend the `TreeOverlayModule` class that offers additional API methods such as `getFather()` and `getSons()`. 
 
-Currently supported overlay modules: [overlay modules]
+Currently supported overlay modules: [Overlay Modules](overlay modules)
 
 ##### Streaming Module
 
 The Streaming module handles actual chunk dissemination using an instance (or several) of overlay modules. Streaming module implementations should inherit from `StreamingModule`. The Streaming module also initializes the player module's video stream, usually upon reception of a chunk or a chunk availability bitmap.
-Currently supported streaming modules: [streaming modules]
+Currently supported streaming modules: [Streaming Modules](streaming modules)
 
 ##### Player Module
 
 The player module plays out the chunks received by the streaming module. 
-Currently supported player modules: [player modules]
+Currently supported player modules: [Player Modules](player modules)
 
 #### Ingredients
 
