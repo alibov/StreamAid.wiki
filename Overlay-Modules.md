@@ -2,15 +2,15 @@ These overlay modules are currently supported:
 
 ###### SCAMP
 SCAMP is based on the paper "SCAMP: Peer-to-peer lightweight membership service for large-scale group communication"
-SCAMP maintains a unidirectional overlay designed to keep the average number of neighbors for each node at \log(n)(1+c), for a constant c >= 0, where n is the size of the network.
+SCAMP maintains a unidirectional overlay designed to keep the average number of neighbors for each node at log(n)(1+c), for a constant c >= 0, where n is the size of the network.
 SCAMP bootstraps each new peer by sending a random seed peer form the bootstrap node.
 Whenever a connection request is received, the peer forwards it to its neighbors along with c additional forward copies of the connection request.
 Upon receiving a forwarded connection request, the peer adds the new connection with some probability.
 To recover from failures, SCAMP peers that stop receiving messages restart the entire protocol using the bootstrap node or one of their neighbors. 
 
-~~~~~~
+~~~~~xml
 <overlayModule algorithm="SCAMPOverlay" c="1" />
-~~~~~~
+~~~~~
 
 SCAMP receives a single attribute - the c constant.
 
@@ -19,9 +19,9 @@ SCAMP receives a single attribute - the c constant.
 A bidirectional version of SCAMP, where all neighboring connections are mutual.
 whenever a node adds a neighbor, it sends a message to the added node so that the new neighbor would add the node back.
 
-~~~~~~
+~~~~~xml
 <overlayModule algorithm="BSCAMPOverlay" c="1" />
-~~~~~~
+~~~~~
 SCAMP receives a single attribute - the c constant.
 
 
@@ -32,10 +32,10 @@ The peers then use SCAMP to disseminate membership messages. To manage the neigh
 towards storing those nodes with whom the peer has exchanged a large number of chunks of the stream.
 When the number of neighbors drops below M, a peer contacts a random peer in its cache with a connection request.
 
-~~~~~~
+~~~~~xml
 <overlayModule H="200" M="2" c="1" amountToSend="3" exploreRound="30" gossipTimeout="6"
 		algorithm="CoolStreamingOverlay" />
-~~~~~~
+~~~~~
 Coolstreaming overlay receives these parameters:
 
 * M - target number of neighbors
@@ -54,10 +54,10 @@ Each node is aware of the degree of each of its neighbors through a periodic exc
 When a peer is unable to accept a new connection because its degree is already L+1, it responds to the connect request with a AraneolaRedirectMessage along with its least loaded neighbor node as a hint to the connecting node.
 To prevent disconnections in the overlay, Araneola nodes actively connects to other peers when their degree drops below L.
 
-~~~~~~
+~~~~~xml
 <overlayModule algorithm="AraneolaOverlay" S="12" gossipDelay="6" 
   amountToSend="3" L="3" H="10" connect_timeout="2" disconnect_timeout="2" />
-~~~~~~
+~~~~~
 
 Araneola receives these parameters:
 
@@ -76,9 +76,9 @@ The service is bootstrapped by requesting a random group of peers from the boots
 A node will send a connection request only if it has enough download bandwidth, and nodes will accept a connection request only if they have enough upload bandwidth.
 When all the parents of a peer fail, the peer restarts the algorithm.
 
-~~~~~~
+~~~~~xml
 <overlayModule algorithm="PrimeOverlay" size="8" />
-~~~~~~
+~~~~~
 
 PrimeOverlay receives a single attribute - size that sets the amount of nodes the source replies with during the bootstrap.
 
@@ -89,9 +89,9 @@ Nodes with high uptime are viewed as stable and will gradually start joining oth
 Stable nodes also perform transformations that decrease the maximal and average depth of the tree.
 Should the parent of a node die, the peer will look for a new parent.
 
-~~~~~~
+~~~~~xml
 <overlayModule algorithm="TreeBoneOverlay" stableCoefficient="0.3" queryTimeout="3" />
-~~~~~~
+~~~~~
 
 TreeBone receives these parameters:
 
@@ -101,11 +101,11 @@ TreeBone receives these parameters:
 ###### BitTorrent Live
 BitTorrent Live is an implementation based in BitTorrent Live patent application. It is a multi-tree based overlay module, where each tree is called a club and actually allows more than one in-club connection. 
 
-~~~~~~
+~~~~~xml
 <overlayModule clubsForPeer="2" 
     algorithm="BittorrentLiveOverlay" minInClubDownload="2"
     maxInClubDownload="3" parentDropTimeout="1" />
-~~~~~~
+~~~~~
 
 * clubsForPeer - how much clubs each peer joins
 * minInClubDownload - minimum in-club download connections
