@@ -4,6 +4,6 @@ StreamAID is a modular framework for the development and testing of P2P live str
 
 [getting started](../getting-started)
 
-[xml input file structure](../xml-input-file-structure)
+[XML Input File Structure](../XML-Input-File-Structure)
 
 [compilation instructions](../compilation-instructions)
