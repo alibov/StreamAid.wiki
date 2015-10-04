@@ -1,6 +1,4 @@
-#### Network Module
-
-The network nodule is set by the underlying Framework that is used by the system.
+The network module is set by the underlying Framework that is used by the system.
 StreamAID currently supports the following frameworks:
 
 ###### Peersim
