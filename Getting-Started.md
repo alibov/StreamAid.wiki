@@ -30,6 +30,6 @@ Currently supported player modules: [Player Modules](https://github.com/alibov/S
 
 #### Ingredients
 
-StreamAID introduces the concept of ingredients. Ingredient is the smallest unit of code that expresses a single design choice. Ingredient implementations inherit from `AbstractIngredient` and are tied to a specific module. An ingredient of a module will also receive all of the messages send to the module and has the opportunity to either send a message to the corresponding ingredient or to the corresponding underlying module (and to all ingredients) of a different peer. 
+StreamAID introduces the concept of ingredients. Ingredient is the smallest unit of code that expresses a single design choice. Ingredient implementations inherit from `AbstractIngredient` and are tied to a specific module. An ingredient of a module will also receive all of the messages sent to the module and has the opportunity to either send a message to the corresponding ingredient or to the corresponding underlying module (and to all ingredients) of a different peer. 
 
-Ingredients are meant to decompose modules, to facilitate code reuse. Note that unlike modules, ingredients are very protocol specific. Some protocols may include some ingredients while others don't.
+Ingredients are meant to decompose modules, to facilitate code reuse. Note that unlike modules, ingredients are very protocol specific. Some protocols may include some ingredients while others shouldn't.
